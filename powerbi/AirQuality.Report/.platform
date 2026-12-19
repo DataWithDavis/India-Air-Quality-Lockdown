@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AirQuality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "952284e7-4afa-5336-b25b-7941e4c5b3d2"
+  }
+}

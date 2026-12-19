@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\ASUS\OneDrive\Desktop\data analytics\Air Quality Analysis project\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d03b79a9-b6bb-4983-a835-ef3e519d4d05
+
+	annotation PBI_ResultType = Text
+

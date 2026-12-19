@@ -1,0 +1,68 @@
+table CityResult
+	lineageTag: bd4a8cf1-8444-45ca-ab57-be399316fb8d
+
+	measure 'Change during lockdown' = AVERAGE(CityResult[lockdown_change])
+		formatString: 0.0\%
+		lineageTag: c933cd7f-7c9f-4b5c-9b9f-64fd1dccb9b4
+
+	measure 'Change before lockdown' = AVERAGE(CityResult[before_change])
+		formatString: 0.0\%
+		lineageTag: d536a921-86a7-4af3-8bb7-c3bb5fd5232c
+
+	measure 'Left for the lockdown (points)' = [Change during lockdown] - [Change before lockdown]
+		formatString: 0.0
+		lineageTag: f64054dd-c3ba-4cb5-b210-c0442e5ba0ad
+
+	measure 'Cities compared' = COUNTROWS(CityResult)
+		formatString: 0
+		lineageTag: d836220d-8f6e-4102-a5ad-64492b46656d
+
+	measure 'p-value (paired t-test)' = "< 0.001"
+		lineageTag: 707eb8d4-7255-4c36-bcd4-df16c7f66744
+
+	column City
+		dataType: string
+		lineageTag: a34f40f4-8456-4502-8110-dbf9498d4aa6
+		summarizeBy: none
+		sourceColumn: City
+
+	column pm25_2019
+		dataType: double
+		formatString: 0.0
+		lineageTag: 75ad1316-d441-4897-917f-c4d6b3e31a8f
+		summarizeBy: none
+		sourceColumn: pm25_2019
+
+	column pm25_2020
+		dataType: double
+		formatString: 0.0
+		lineageTag: ed468e59-125b-4cce-b269-6c2bb2fcf56b
+		summarizeBy: none
+		sourceColumn: pm25_2020
+
+	column lockdown_change
+		dataType: double
+		formatString: 0.0
+		lineageTag: 56447c14-f35a-4a9a-89c4-43fa38ae62df
+		summarizeBy: none
+		sourceColumn: lockdown_change
+
+	column before_change
+		dataType: double
+		formatString: 0.0
+		lineageTag: b7d68e20-d8d4-4c2f-892e-c0d45564375f
+		summarizeBy: none
+		sourceColumn: before_change
+
+	partition CityResult = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "city_result.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"City", type text}, {"pm25_2019", type number}, {"pm25_2020", type number}, {"lockdown_change", type number}, {"before_change", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,104 @@
+table Daily
+	lineageTag: cee09989-8b23-41ad-b173-203c4a735d69
+
+	measure 'Average PM2.5' = AVERAGE(Daily[pm25])
+		formatString: 0.0
+		lineageTag: daaef968-96a0-4700-acbf-80741deb0bea
+
+	measure 2019 = CALCULATE([Average PM2.5], Daily[year] = 2019, Daily[compared] = "Yes")
+		formatString: 0.0
+		lineageTag: d2c98ee3-d001-49bb-98d7-81859f87c283
+
+	measure 2020 = CALCULATE([Average PM2.5], Daily[year] = 2020, Daily[compared] = "Yes", Daily[Date] <= DATE(2020, 6, 30))
+		formatString: 0.0
+		lineageTag: f5e4be51-ff29-48e6-9ee3-601abc94d38a
+
+	measure 'Days with PM2.5' = COUNT(Daily[pm25])
+		formatString: #,0
+		lineageTag: ff989e85-3d76-4058-8334-eafec926354b
+
+	measure Days = COUNTROWS(Daily)
+		formatString: #,0
+		lineageTag: 6f0f8827-39d4-40ad-b0d0-9b0645479d7c
+
+	measure 'Severe days' = CALCULATE(COUNTROWS(Daily), Daily[AQI_Bucket] = "Severe") + 0
+		formatString: #,0
+		lineageTag: f7e05ab7-13cb-44b8-9cd4-8e0c509067c6
+
+	column City
+		dataType: string
+		lineageTag: af4f9a53-d6e0-49b6-af66-d99eace9d0fb
+		summarizeBy: none
+		sourceColumn: City
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ff39b769-b9c7-4bb1-95b8-e3bf689b0e1d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 616a6972-8e76-48e2-a3ac-ce733f79fd6b
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: b1cedfde-6063-46de-a144-6f8c91e44451
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 102e007c-0d0a-438c-ae30-7236a3b9be45
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column pm25
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4fba96b5-55c2-4080-b39b-29733cd45531
+		summarizeBy: none
+		sourceColumn: pm25
+
+	column AQI_Bucket
+		dataType: string
+		lineageTag: 2b8d0ca9-f702-4da3-8b7e-200dca956adc
+		summarizeBy: none
+		sourceColumn: AQI_Bucket
+		sortByColumn: bucket_order
+
+	column bucket_order
+		dataType: int64
+		isHidden
+		lineageTag: 2663334f-d025-49db-b7d2-3c560d603db9
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column compared
+		dataType: string
+		lineageTag: ad70bfe0-54ed-4df8-a933-9cbf444fa45a
+		summarizeBy: none
+		sourceColumn: compared
+
+	partition Daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"City", type text}, {"Date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"PM2.5", type number}, {"AQI_Bucket", type text}, {"compared", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"PM2.5", "pm25"}}),
+				    NoBlanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"AQI_Bucket"}),
+				    MonthName = Table.AddColumn(NoBlanks, "month_name", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    Final = Table.AddColumn(MonthName, "bucket_order", each List.PositionOf({"Good", "Satisfactory", "Moderate", "Poor", "Very Poor", "Severe"}, [AQI_Bucket]) + 1, Int64.Type)
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

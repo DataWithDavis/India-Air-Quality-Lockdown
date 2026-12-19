@@ -1,0 +1,11 @@
+# The data comes from Kaggle (see README), so it is not uploaded
+data/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Editor settings (may hold your local connection details)
+.vscode/
+
+# Power BI local cache
+powerbi/**/.pbi/

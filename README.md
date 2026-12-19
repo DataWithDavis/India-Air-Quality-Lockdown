@@ -2,7 +2,7 @@
 
 I compared the air in 18 Indian cities during the 2020 lockdown with the same dates in 2019, using Python, MySQL and Power BI. I looked at PM2.5, the very small dust and smoke particles in the air.
 
-The short answer: PM2.5 fell 36%, but it was already 16% lower before the lockdown started. So the lockdown can't explain the whole drop. My estimate for the extra drop is about 20 points, or 16 if I only compare days with similar weather.
+The short answer: PM2.5 fell 36%, but it was already 16% lower before the lockdown started. So the lockdown can't explain the whole drop. The extra drop is about 20 points, or 16 if I only compare days with similar weather. Normal years can move this much too, so I can't prove that the lockdown caused it.
 
 ## Dashboard
 
@@ -28,11 +28,21 @@ Ahmedabad fell the most (62%) and Mumbai the least (under 1%). Days above India'
 
 ### But the air was already cleaner before
 
-From 1 January to 24 March 2020, PM2.5 was already 16% lower than in 2019. Taking that away from 36% leaves about 20 points (95% range: 10 to 31).
+From 1 January to 24 March 2020, PM2.5 was already 16% lower than in 2019. Taking that away from 36% leaves about 20 points (95% range: 10 to 31). This range only shows how much the cities differ from each other. It doesn't show how much the air changes from year to year.
 
 ![Before vs during the lockdown](images/before_vs_during.png)
 
-Does a gap like this also show up in normal years? I did the same steps for 2018, when there was no lockdown, and got 22 points. That uses only 5 cities, so it's weak, but it means I can't say the lockdown caused all of the 20 points.
+Does a gap like this also show up in normal years? I did the same steps for 2018 and 2019, when there was no lockdown:
+
+| Year | Extra change | Cities |
+|---|---|---|
+| 2018 | 22 points lower | 5 |
+| 2019 | 14 points higher | 13 |
+| 2020 (lockdown) | 18 points lower | 17 |
+
+2020 shows 18 here and not 20, because Guwahati doesn't have enough days in early 2019 for this check.
+
+So the gap can be big in a normal year, and it can go either way. The 2018 number uses only 5 cities, so it's weak. Still, the lockdown probably helped, but I can't say how many of the 20 points came from it.
 
 ### Rain and wind explain only a small part
 

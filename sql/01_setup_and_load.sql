@@ -40,7 +40,7 @@ CREATE TABLE city_day (
 SET GLOBAL local_infile = 1;
 
 -- Missing values are empty in the CSV, so NULLIF turns '' into NULL
-LOAD DATA LOCAL INFILE 'C:/Users/ASUS/OneDrive/Desktop/data analytics/Air Quality Analysis project/data/raw/city_day.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/your/folder/data/raw/city_day.csv'
 INTO TABLE city_day
 FIELDS TERMINATED BY ','
 LINES TERMINATED BY '\n'

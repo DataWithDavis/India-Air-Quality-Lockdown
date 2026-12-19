@@ -25,6 +25,20 @@ table Daily
 		formatString: #,0
 		lineageTag: f7e05ab7-13cb-44b8-9cd4-8e0c509067c6
 
+	measure 'Bad days in 2019' =
+			VAR AllDays = CALCULATE(COUNT(Daily[pm25]), Daily[compared] = "Yes", Daily[Date] >= DATE(2019, 3, 25), Daily[Date] <= DATE(2019, 5, 31))
+			VAR BadDays = CALCULATE(COUNT(Daily[pm25]), Daily[pm25] > 60, Daily[compared] = "Yes", Daily[Date] >= DATE(2019, 3, 25), Daily[Date] <= DATE(2019, 5, 31))
+			RETURN DIVIDE(BadDays, AllDays)
+		formatString: 0.0%
+		lineageTag: b0637629-bf30-4f32-9659-95fc9b833dcb
+
+	measure 'Bad days in 2020' =
+			VAR AllDays = CALCULATE(COUNT(Daily[pm25]), Daily[compared] = "Yes", Daily[Date] >= DATE(2020, 3, 25), Daily[Date] <= DATE(2020, 5, 31))
+			VAR BadDays = CALCULATE(COUNT(Daily[pm25]), Daily[pm25] > 60, Daily[compared] = "Yes", Daily[Date] >= DATE(2020, 3, 25), Daily[Date] <= DATE(2020, 5, 31))
+			RETURN DIVIDE(BadDays, AllDays)
+		formatString: 0.0%
+		lineageTag: 96583f72-173d-41ea-95cf-f7ad406a9dfb
+
 	column City
 		dataType: string
 		lineageTag: af4f9a53-d6e0-49b6-af66-d99eace9d0fb

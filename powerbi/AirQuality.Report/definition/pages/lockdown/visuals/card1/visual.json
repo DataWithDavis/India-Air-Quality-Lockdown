@@ -5,7 +5,7 @@
     "x": 16,
     "y": 80,
     "z": 2000,
-    "height": 110,
+    "height": 96,
     "width": 240
   },
   "visual": {
@@ -22,10 +22,10 @@
                       "Entity": "CityResult"
                     }
                   },
-                  "Property": "Change during lockdown"
+                  "Property": "PM2.5 change during lockdown"
                 }
               },
-              "queryRef": "CityResult.Change during lockdown"
+              "queryRef": "CityResult.PM2.5 change during lockdown"
             }
           ]
         }

@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "card4",
+  "name": "card7",
   "position": {
-    "x": 772,
+    "x": 1024,
     "y": 80,
-    "z": 5000,
-    "height": 110,
+    "z": 24000,
+    "height": 96,
     "width": 240
   },
   "visual": {
@@ -19,13 +19,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CityResult"
+                      "Entity": "Daily"
                     }
                   },
-                  "Property": "Cities compared"
+                  "Property": "Bad days in 2020"
                 }
               },
-              "queryRef": "CityResult.Cities compared"
+              "queryRef": "Daily.Bad days in 2020"
             }
           ]
         }

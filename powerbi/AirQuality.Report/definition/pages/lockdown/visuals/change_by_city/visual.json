@@ -3,9 +3,9 @@
   "name": "change_by_city",
   "position": {
     "x": 16,
-    "y": 206,
+    "y": 188,
     "z": 7000,
-    "height": 498,
+    "height": 462,
     "width": 560
   },
   "visual": {
@@ -40,10 +40,10 @@
                       "Entity": "CityResult"
                     }
                   },
-                  "Property": "Change during lockdown"
+                  "Property": "PM2.5 change during lockdown"
                 }
               },
-              "queryRef": "CityResult.Change during lockdown"
+              "queryRef": "CityResult.PM2.5 change during lockdown"
             }
           ]
         }
@@ -58,7 +58,7 @@
                     "Entity": "CityResult"
                   }
                 },
-                "Property": "Change during lockdown"
+                "Property": "PM2.5 change during lockdown"
               }
             },
             "direction": "Ascending"
@@ -125,7 +125,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in PM2.5 per city, 25 Mar - 31 May, 2020 vs 2019'"
+                  "Value": "'Change in PM2.5, 18 cities, 25 Mar - 31 May, 2020 vs 2019'"
                 }
               }
             }

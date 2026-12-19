@@ -5,7 +5,7 @@
     "x": 520,
     "y": 80,
     "z": 4000,
-    "height": 110,
+    "height": 96,
     "width": 240
   },
   "visual": {
@@ -22,10 +22,10 @@
                       "Entity": "CityResult"
                     }
                   },
-                  "Property": "Left for the lockdown (points)"
+                  "Property": "Extra drop (points)"
                 }
               },
-              "queryRef": "CityResult.Left for the lockdown (points)"
+              "queryRef": "CityResult.Extra drop (points)"
             }
           ]
         }
